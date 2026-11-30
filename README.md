@@ -277,3 +277,33 @@ Design and decisions: [docs/design.md](docs/design.md).
 ## License
 
 MIT
+
+### OpenID Connect for browser pages
+
+Install `openid-client` alongside Turnkey to use `@rcpooley/turnkey/oidc`.
+Register the app's exact HTTPS callback with the identity provider. Configure
+the issuer, client ID, client secret and allowed subject, and assign the app's
+own session cookie and grants.
+
+```ts
+import { createOidcLogin } from '@rcpooley/turnkey/oidc'
+
+const login = createOidcLogin(turnkey, {
+  issuer, clientId, clientSecret, subject,
+  callback: 'https://app.example.com/login/callback',
+  cookie: { name: '__Host-app_session' },
+  grants: ['read:*'],
+})
+
+app.use(login.express.callback)
+app.get('/projects/:id', login.express.protect, renderProject)
+```
+
+With `node:http`, call `await login.callback(req, res)` before matching other
+routes and `await login.protect(req, res)` on document routes. A return value
+of `true` means the handler sent the response. Apply the existing auth
+adapters to API routes and serve public assets separately.
+
+A successful sign-in creates an app-owned Turnkey session and returns to the
+original path and query. Use ordinary URL paths for routes that should survive
+sign-in. Browsers keep URL fragments local. Failed sign-ins offer a retry link.

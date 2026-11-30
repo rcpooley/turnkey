@@ -1,6 +1,6 @@
 {
   "name": "@rcpooley/turnkey",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "description": "API tokens with scoped permissions, child tokens for jobs and browser sessions, kept in a service's own database.",
   "license": "MIT",
   "type": "module",
@@ -53,6 +53,10 @@
     "./quiver": {
       "types": "./dist/quiver.d.ts",
       "default": "./dist/quiver.js"
+    },
+    "./oidc": {
+      "types": "./dist/oidc.d.ts",
+      "default": "./dist/oidc.js"
     }
   },
   "scripts": {
@@ -66,8 +70,17 @@
     "@types/pg": "^8.23.1",
     "express": "^5.3.0",
     "mysql2": "^3.24.6",
+    "openid-client": "^6.9.1",
     "pg": "^8.23.1",
     "postgres": "^3.4.9",
     "typescript": "^5.9.3"
+  },
+  "peerDependencies": {
+    "openid-client": "^6.9.1"
+  },
+  "peerDependenciesMeta": {
+    "openid-client": {
+      "optional": true
+    }
   }
 }
